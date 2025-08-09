@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "models": {
+    "textClassifier": {
+      "name": "AI Detection Classifier",
+      "type": "tensorflow",
+      "path": "/models/text-classifier.json",
+      "description": "Classifies text as AI-generated or human-written",
+      "inputShape": [512],
+      "outputShape": [1],
+      "size": "2.8MB",
+      "accuracy": 0.95,
+      "priority": 1
+    },
+    "semanticAnalyzer": {
+      "name": "Semantic Similarity Analyzer",
+      "type": "onnx",
+      "path": "/models/semantic-analyzer.onnx",
+      "description": "Analyzes semantic similarity and coherence",
+      "inputShape": [1, 768],
+      "outputShape": [1, 512],
+      "size": "8.2MB",
+      "accuracy": 0.92,
+      "priority": 2
+    },
+    "sentimentAnalyzer": {
+      "name": "Sentiment Analysis Model",
+      "type": "onnx",
+      "path": "/models/sentiment-analyzer.onnx",
+      "description": "Analyzes emotional tone and sentiment",
+      "inputShape": [1, 512],
+      "outputShape": [1, 3],
+      "size": "4.1MB",
+      "accuracy": 0.89,
+      "priority": 3
+    },
+    "contextualEnhancer": {
+      "name": "Contextual Enhancement Model",
+      "type": "tensorflow",
+      "path": "/models/contextual-enhancer.json",
+      "description": "Enhances text based on contextual understanding",
+      "inputShape": [768],
+      "outputShape": [128],
+      "size": "4.8MB",
+      "accuracy": 0.91,
+      "priority": 4
+    }
+  },
+  "totalSize": "19.9MB",
+  "backends": {
+    "tensorflow": {
+      "preferred": "webgl",
+      "fallback": ["wasm", "cpu"]
+    },
+    "onnx": {
+      "preferred": "wasm",
+      "fallback": ["cpu"]
+    }
+  },
+  "optimization": {
+    "quantization": true,
+    "pruning": false,
+    "caching": true,
+    "preloading": true
+  }
+}

@@ -1,0 +1,1 @@
+This is a placeholder for the ONNX semantic analyzer model. In production, this would be a binary ONNX file containing a semantic similarity model trained on text embeddings. The model would typically be 5-10MB and include pre-trained transformer-based embeddings for semantic text analysis.

@@ -1,0 +1,1 @@
+This is a placeholder for the contextual enhancer binary weights file. In production, this would contain the actual trained model weights in binary format for contextual text enhancement. The file would be approximately 4-5MB in size containing float32 tensors for the contextual analysis neural network layers.
